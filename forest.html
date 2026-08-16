@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header id="header">
+        <a href="#" class="logo">Forest</a>
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Destination</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- SECCIÓN HERO CON PARALLAX -->
+    <section>
+        <!-- Decoración: sol generado con CSS -->
+        <div class="sun"></div>
+
+        <!-- Texto principal -->
+        <h2 id="text">
+            <span>Let's begin a new</span><br>Journey
+        </h2>
+
+        <!-- Capas de imágenes PNG (cada una es una capa independiente) -->
+        <img src="./images/Left Bird.png"  id="bird1"  alt="bird1">
+        <img src="./images/Right Bird.png" id="bird2"  alt="bird2">
+        <img src="./images/tree.png"       id="forest" alt="forest">
+
+        <!-- Botón de acción -->
+        <a href="#" id="btn">Explore</a>
+
+        <!-- Barca con animación CSS flotante -->
+        <div class="boat">
+            <img src="./images/Boat.png" alt="Boat">
+        </div>
+
+        <!-- Más capas de profundidad -->
+        <img src="./images/base.png"  id="rocks" alt="rocks">
+        <img src="./images/water.png" id="water" alt="water">
+    </section>
+    
+     <!-- SECCIÓN DE CONTENIDO (texto explicativo) -->
+    <div class="sec">
+        <h2>Parallax Scrolling Experience</h2>
+        <p>
+            Parallax scrolling is a modern web design technique where background elements 
+            move at a different speed than foreground content. This creates a sense of 
+            depth and immersion, transforming a simple webpage into a visually engaging 
+            storytelling experience.
+        </p>
+        <br><br>
+        <p>
+            In this project, the design is inspired by nature — forests, water, birds, 
+            and sunlight — to create a calm yet dynamic environment. Each visual layer 
+            responds to scrolling, making the page feel alive and interactive.
+        </p>
+        <br><br>
+        <p>
+            Beyond aesthetics, parallax scrolling must be implemented thoughtfully to 
+            ensure performance and accessibility. Proper layering, optimized assets, 
+            and smooth transitions help maintain responsiveness across devices.
+        </p>
+    </div>
+
+ <!-- JAVASCRIPT: Motor del efecto parallax -->
+    <script>
+        "use strict";
+
+        // Capturamos referencias a todos los elementos que queremos animar
+        let text   = document.getElementById('text');
+        let bird1  = document.getElementById('bird1');
+        let bird2  = document.getElementById('bird2');
+        let btn    = document.getElementById('btn');
+        let rocks  = document.getElementById('rocks');
+        let forest = document.getElementById('forest');
+        let water  = document.getElementById('water');
+        let header = document.getElementById('header');
+
+        // Escuchamos el evento 'scroll' sobre la ventana
+        window.addEventListener('scroll', function () {
+            let value = window.scrollY; // Píxeles desplazados desde el tope
+
+            // Cada elemento se mueve a una velocidad diferente
+            text.style.top    = 240 + value * -0.1 + 'px'; // Se aleja lento
+            bird2.style.top   = value * -1.5 + 'px';        // Vuela hacia arriba
+            bird2.style.left  = value * 2   + 'px';         // Y hacia la derecha
+            bird1.style.top   = value * -1.5 + 'px';        // Vuela hacia arriba
+            bird1.style.left  = value * -5  + 'px';         // Y hacia la izquierda
+            btn.style.marginTop = value * 1.5 + 'px';       // Se hunde con el scroll
+            rocks.style.top   = value * -0.12 + 'px';       // Rocas casi estáticas
+            forest.style.top  = value *  0.5  + 'px';       // Árboles bajan lento
+        });
+    </script>   
+</body>
+</html>
